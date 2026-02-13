@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Person{% endblock %}
+
+{% block header_icon %}
+    <i class="fas fa-user-plus text-indigo-600 text-4xl"></i>
+{% endblock %}
+
+{% block subtitle %}Register a new face for recognition{% endblock %}
+
+{% block content %}
+
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                Full Name
+            </label>
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-user text-gray-400"></i>
+                </div>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    placeholder="Enter person's full name"
+                    required
+                    class="block w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                >
+            </div>
+        </div>
+
+        <button
+            type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3.5 px-6 rounded-lg transition duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+        >
+            <i class="fas fa-camera"></i>
+            Add Person & Start Capture
+        </button>
+    </form>
+
+    <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+        <div class="flex items-start">
+            <i class="fas fa-info-circle text-blue-500 text-xl mt-0.5"></i>
+            <p class="ml-3 text-sm text-blue-800">
+                After submission, the camera will open to capture multiple face images.
+            </p>
+        </div>
+    </div>
+
+{% endblock %}

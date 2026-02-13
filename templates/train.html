@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Train Faces{% endblock %}
+
+{% block header_icon %}
+    <i class="fas fa-brain text-indigo-600 text-4xl"></i>
+{% endblock %}
+
+{% block subtitle %}Model training & optimization{% endblock %}
+
+{% block content %}
+
+    <div class="text-center space-y-6">
+        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-xl border border-green-100">
+            {% if status == "completed" or not status %}
+                <i class="fas fa-check-circle text-green-500 text-6xl mb-4"></i>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Training Complete!</h2>
+                <p class="text-gray-600">The face recognition model is now trained and ready to use.</p>
+            {% else %}
+                <i class="fas fa-cog fa-spin text-indigo-500 text-6xl mb-4"></i>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Training in Progress</h2>
+                <p class="text-gray-600">{{ status|default:"Processing faces..." }}</p>
+            {% endif %}
+        </div>
+
+        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg text-left">
+            <div class="flex items-start">
+                <i class="fas fa-info-circle text-indigo-500 text-xl mt-0.5"></i>
+                <div class="ml-3">
+                    <p class="text-sm text-indigo-800">
+                        You can now use <strong>Live Recognition</strong> to test the model.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-6">
+            Trained on {{ persons_count|default:"all registered" }} persons • Last update: recent
+        </p>
+    </div>
+
+{% endblock %}
